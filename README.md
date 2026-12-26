@@ -32,7 +32,7 @@ flutter run
 
 ## Research: testing on strangers
 
-After building the app, I retrained the anti-spoofing models on the ROSE-Youtu research dataset. The data was split by person, so no model was scored on anyone it had trained on.
+I retrained the anti-spoofing models on the ROSE-Youtu research dataset. The data was split by person, so no model was scored on anyone it had trained on.
 
 Results on 99,420 face images:
 
@@ -54,6 +54,10 @@ Results on 99,420 face images:
 | [`assets/models`](assets/models) | TensorFlow Lite models |
 | [`tflite_flutter`](tflite_flutter) | A local copy of the open-source TensorFlow Lite plugin. Not my work |
 
+## Credits
+
+This version of the app was built mainly by Abdul Manan, with Saad Sohail and Muhammad Suleman. The anti-spoofing research above is by Muhammad Suleman.
+
 ---
 
-Built by [Muhammad Suleman](https://github.com/sulemanliaqat17-maker). [Read the case study](https://muhammad-suleman-ai.vercel.app/projects/face-recognition-anti-spoofing).
+Maintained by [Muhammad Suleman](https://github.com/sulemanliaqat17-maker). [Read the case study](https://muhammad-suleman-ai.vercel.app/projects/face-recognition-anti-spoofing).
