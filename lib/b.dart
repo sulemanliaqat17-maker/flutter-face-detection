@@ -454,8 +454,8 @@ class _CameraScreen8bState extends ConsumerState<CameraScreen8b> {
           face.boundingBox.height.toInt()
         ],
         scale: 2.7,
-        outW: 80,
-        outH: 80));
+        outW: 128,
+        outH: 128));
     // final (success, imageBytes) = await cv.imencodeAsync(".jpg", imageMat1);
     // print("Success: $success");
     // if (success) {
@@ -470,8 +470,8 @@ class _CameraScreen8bState extends ConsumerState<CameraScreen8b> {
           face.boundingBox.height.toInt()
         ],
         scale: 4.0,
-        outW: 80,
-        outH: 80));
+        outW: 128,
+        outH: 128));
     print(imageMat1.toString());
     print(imageMat2.toString());
 

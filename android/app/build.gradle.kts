@@ -9,14 +9,26 @@ android {
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
+    // Research build: same app, fine-tuned anti-spoof pair, separate package
+    // id so it installs beside the production APK. Enabled with
+    // `flutter build apk -PresearchBuild=true` alongside the dart-define
+    // ANTISPOOF_VARIANT=finetuned. Defaults to false, so the production build
+    // keeps its id, label and models.
+    val researchBuild = project.findProperty("researchBuild") == "true"
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.face_detection_app"
+        applicationId = if (researchBuild) {
+            "com.example.face_detection_app.research"
+        } else {
+            "com.example.face_detection_app"
+        }
+        manifestPlaceholders["appLabel"] =
+            if (researchBuild) "FaceGuard Research" else "FaceGuard"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -26,7 +38,7 @@ android {
         // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
         // flag during build.
         versionCode = flutter.versionCode
-        versionName = flutter.versionName
+        versionName = "${flutter.versionName}${if (researchBuild) "-research" else ""}"
     }
 
     buildTypes {
