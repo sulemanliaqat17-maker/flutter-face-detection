@@ -1,3 +1,4 @@
+import 'package:face_detection_app/anti_spoof_variant.dart';
 import 'package:flutter/foundation.dart';
 import 'package:image/image.dart' as Image;
 import 'package:opencv_dart/opencv.dart' as cv;
@@ -25,12 +26,9 @@ class FaceEmbeddingMat {
     await _lock.synchronized(() async {
       if (_isInitialized) return;
       try {
-        interpreter =
-            await Interpreter.fromAsset('assets/models/face_net_512.tflite');
-        interpreter1 =
-            await Interpreter.fromAsset('assets/models/first_model.tflite');
-        interpreter2 =
-            await Interpreter.fromAsset('assets/models/second_model.tflite');
+        interpreter = await Interpreter.fromAsset(kIdentityModelAsset);
+        interpreter1 = await Interpreter.fromAsset(kFirstModelAsset);
+        interpreter2 = await Interpreter.fromAsset(kSecondModelAsset);
         isolateInterpreter =
             await IsolateInterpreter.create(address: interpreter.address);
         isolateInterpreter1 =
@@ -154,16 +152,16 @@ class FaceEmbeddingMat {
       /*Uint8List image,*/ cv.Mat matImage) async {
     if (!_isInitialized) throw Exception("Models not loaded");
     // Preprocess the frame
-    // final inputBuffer = Float32List(80 * 80 * 3); // 80x80 RGB image
+    // final inputBuffer = Float32List(128 * 128 * 3); // 128x128 RGB image
     // for (int i = 0; i < image.length; i++) {
     //   inputBuffer[i] = image[i] / 1.0; // Normalize to [0, 1]
     // }
-    final inputBuffer = await preprocessImage(matImage, 80, 80);
+    final inputBuffer = await preprocessImage(matImage, 128, 128);
     matImage.release();
     // Prepare output tensor with the correct shape [1, 512]
     var outputTensor = List<double>.filled(3, 0).reshape([1, 3]);
 
-    // Reshape to match the model's input shape [1, 80, 80, 3]
+    // Reshape to match the model's input shape [1, 128, 128, 3]
 
     // Prepare input tensor
 
@@ -175,7 +173,7 @@ class FaceEmbeddingMat {
   }
 
   Future<List<dynamic>> computeModel1(Model1DataInput data) async {
-    var inputTensor = data.inputBuffer.reshape([1, 80, 80, 3]);
+    var inputTensor = data.inputBuffer.reshape([1, 128, 128, 3]);
 
     checkOutputShape(interpreter1);
 
@@ -188,15 +186,15 @@ class FaceEmbeddingMat {
       /*Uint8List image,*/ cv.Mat matImage) async {
     if (!_isInitialized) throw Exception("Models not loaded");
     // Preprocess the frame
-    /*final inputBuffer = Float32List(80 * 80 * 3); // 80x80 RGB image
+    /*final inputBuffer = Float32List(128 * 128 * 3); // 128x128 RGB image
     for (int i = 0; i < image.length; i++) {
       inputBuffer[i] = image[i] / 255.0; // Normalize to [0, 1]
     }*/
 
-    final inputBuffer = await preprocessImage(matImage, 80, 80);
+    final inputBuffer = await preprocessImage(matImage, 128, 128);
     matImage.release();
 
-    // Reshape to match the model's input shape [1, 80, 80, 3]
+    // Reshape to match the model's input shape [1, 128, 128, 3]
 
     // Prepare output tensor with the correct shape [1, 512]
     var outputTensor = List<double>.filled(3, 0).reshape([1, 3]);
@@ -209,7 +207,7 @@ class FaceEmbeddingMat {
   }
 
   Future<List<dynamic>> computeModel2(Model1DataInput data) async {
-    var inputTensor = data.inputBuffer.reshape([1, 80, 80, 3]);
+    var inputTensor = data.inputBuffer.reshape([1, 128, 128, 3]);
 
     checkOutputShape(interpreter2);
 

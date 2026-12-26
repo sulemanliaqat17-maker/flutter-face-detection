@@ -12,21 +12,31 @@ Hold up a printed photo or a phone screen, and a basic face recognition app will
 flowchart LR
   A[Camera frame] --> B[Find the face<br/>ML Kit] --> C[Right distance?] --> D[Real or fake?<br/>two TFLite models]
   D -- fake --> X[Rejected]
-  D -- real --> E[Face fingerprint<br/>FaceNet-512] --> F[Compare with enrolled faces] --> G[Name]
+  D -- real --> E[Face fingerprint<br/>ArcFace] --> F[Compare with enrolled faces] --> G[Name]
 ```
 
 1. **Detect.** ML Kit finds the face, and the app asks the person to move closer or further away.
 2. **Check it is real.** Two small models look for signs of a print or a screen.
-3. **Recognise.** FaceNet turns the face into 512 numbers, which are compared with people saved on the phone.
+3. **Recognise.** ArcFace turns the face into a list of numbers, which is compared with people saved on the phone.
 
 ## Run it
 
-You need the [Flutter SDK](https://docs.flutter.dev/get-started/install) and an Android phone. The camera is needed, so an emulator is not enough.
+This is the source code of version 2.0.3. Three model files are **not included**, because they were trained on, or released for, research use only. The app needs them to start:
+
+| File in `assets/models/` | Job |
+|---|---|
+| `arcface_mbf.tflite` | Turns a face into a fingerprint |
+| `first_model.tflite`, `second_model.tflite` | Retrained real-or-fake checks |
+
+The older version, which runs with the models in this repository, is tagged [`v1.0`](https://github.com/sulemanliaqat17-maker/flutter-face-detection/tree/v1.0):
 
 ```bash
+git checkout v1.0
 flutter pub get
 flutter run
 ```
+
+You need the [Flutter SDK](https://docs.flutter.dev/get-started/install) and an Android phone with a camera.
 
 **Built with:** Flutter, Dart, TensorFlow Lite, ML Kit, OpenCV, Riverpod, and Drift on SQLite.
 
@@ -48,15 +58,15 @@ Results on 99,420 face images:
 
 | Path | Contents |
 |---|---|
-| [`lib/a.dart`](lib/a.dart) | Live camera screen: detection, real-or-fake check and recognition |
-| [`lib/RegisterFaceScreen.dart`](lib/RegisterFaceScreen.dart) | Enrolling a new person |
+| [`lib/recognition`](lib/recognition) | Real-or-fake checks, face alignment, matching and the verification flow |
+| [`lib/ui`](lib/ui) | Screens |
 | [`lib/database`](lib/database) | On-device storage |
-| [`assets/models`](assets/models) | TensorFlow Lite models |
+| [`test`](test) | Tests for the decision logic |
 | [`tflite_flutter`](tflite_flutter) | A local copy of the open-source TensorFlow Lite plugin. Not my work |
 
 ## Credits
 
-This version of the app was built mainly by Abdul Manan, with Saad Sohail and Muhammad Suleman. The anti-spoofing research above is by Muhammad Suleman.
+The first version of the app was built mainly by Abdul Manan, with Saad Sohail. Muhammad Suleman rebuilt the anti-spoofing, face matching and interface in version 2.
 
 ---
 
